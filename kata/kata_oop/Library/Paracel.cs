@@ -11,8 +11,6 @@ public class Parcel
         Id = id;
         _weightKg = weightKg;
         Destination = destination;
-
-        throw new NotImplementedException();
     }
 
     public string Describe()
@@ -23,5 +21,10 @@ public class Parcel
     public bool IsHeavy()
     {
         return _weightKg >= 21;
+    }
+
+    public bool IsHeavierThan(Parcel other)
+    {
+        throw new NotImplementedException();
     }
 }
