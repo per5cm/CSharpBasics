@@ -1,3 +1,17 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using System;
+using kata_oop.Library;
 
-Console.WriteLine("Hello, World!");
+namespace kata_oop
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+
+            Parcel a = new Parcel("1", 20, "builder street");
+
+            Console.WriteLine(a.Describe());
+        }
+    }
+}

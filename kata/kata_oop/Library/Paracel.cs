@@ -2,20 +2,20 @@ namespace kata_oop.Library;
 
 public class Parcel
 {
-    public required string Id;
+    private readonly string _id;
     private readonly double _weightKg;
-    public required string Destination;
+    private readonly string _destination;
 
     public Parcel(string id, double weightKg, string destination)
     {
-        Id = id;
+        _id = id;
         _weightKg = weightKg;
-        Destination = destination;
+        _destination = destination;
     }
 
     public string Describe()
     {
-        return $"Package: {Id}, Weight: {_weightKg}, Destination: {Destination}";
+        return $"Package: {_id}, Weight: {_weightKg}, Destination: {_destination}";
     }
 
     public bool IsHeavy()
@@ -25,7 +25,7 @@ public class Parcel
 
     public bool IsHeavierThan(Parcel other)
     {
-        throw new NotImplementedException();
+        return this._weightKg > other._weightKg;
     }
 
     public void Reroute(string newDestination)
