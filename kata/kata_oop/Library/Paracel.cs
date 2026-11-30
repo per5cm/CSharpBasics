@@ -4,7 +4,7 @@ public class Parcel
 {
     private readonly string _id;
     private readonly double _weightKg;
-    private readonly string _destination;
+    private string _destination;
 
     public Parcel(string id, double weightKg, string destination)
     {
@@ -30,6 +30,6 @@ public class Parcel
 
     public void Reroute(string newDestination)
     {
-        throw new NotImplementedException();
+        Console.WriteLine(_destination = newDestination);
     }
 }
