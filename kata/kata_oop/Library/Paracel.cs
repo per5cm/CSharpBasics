@@ -27,4 +27,9 @@ public class Parcel
     {
         throw new NotImplementedException();
     }
+
+    public void Reroute(string newDestination)
+    {
+        throw new NotImplementedException();
+    }
 }
