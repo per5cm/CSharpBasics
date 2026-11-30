@@ -30,6 +30,6 @@ public class Parcel
 
     public void Reroute(string newDestination)
     {
-        Console.WriteLine(_destination = newDestination);
+        _destination = newDestination;
     }
 }
