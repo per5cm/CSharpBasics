@@ -10,8 +10,6 @@ namespace kata_oop
             Console.WriteLine("Hello World!");
 
             Parcel a = new Parcel("1", 20, "builder street");
-
-            
             
             a.Reroute("Hogwarts Str.");
             
