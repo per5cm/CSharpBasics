@@ -4,7 +4,7 @@ public static class Lesson
 {
     public static void Run()
     {
-        Parcel parcel1 = new Parcel(id:"P-1", weightKg:20, destination:"Köln");
+        Parcel parcel1 = new Parcel(id:"P-1", weightKg:21, destination:"Köln");
         Parcel parcel2 = new Parcel(id:"P-2", weightKg:20, destination:"Duisburg");
         
         Console.WriteLine(parcel1.Describe());
