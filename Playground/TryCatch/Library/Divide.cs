@@ -1,6 +1,6 @@
-namespace Playground.Library;
+namespace TryCatch.Library;
 
-public class Divide
+internal class Divide
 {
     internal static double DivideCheck(double num1, double num2)
     {
