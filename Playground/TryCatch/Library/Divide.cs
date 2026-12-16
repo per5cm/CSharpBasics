@@ -1,6 +1,6 @@
 namespace TryCatch.Library;
 
-internal class Divide
+internal static class Divide
 {
     internal static double DivideCheck(double num1, double num2)
     {
