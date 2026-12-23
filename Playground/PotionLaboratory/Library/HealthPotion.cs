@@ -17,24 +17,37 @@ public class HealthPotion
 
     internal void Drink(int amount)
     {
-        if (MaximumCapacity is < 0 or > 101)
+        if (amount < 0)
         {
-            Console.WriteLine($"Maximum amount reached!"); 
+            Console.WriteLine("Cant be negative number.");
+            return;
         }
-
+        
         RemainingVolume -= amount;
-        Console.WriteLine($"Drink success! Potion volume left: {RemainingVolume}");
+        if (RemainingVolume > 0 || RemainingVolume == 0)
+        {
+            Console.WriteLine($"Drink success! Potion amount left: {RemainingVolume}");
+        }
+        else
+        {
+            RemainingVolume += amount;
+            Console.WriteLine($"Maximum amount reached!");
+        }
     }
 
     internal void Refill(int amount)
     {
-        if (MaximumCapacity is < 0 or > 101)
+        RemainingVolume += amount;
+        
+        if (MaximumCapacity == RemainingVolume || MaximumCapacity is < 0 or > 101)
         {
+            Console.WriteLine($"Potion was successfully refilled! amount: {RemainingVolume}");
+        }
+        else
+        {
+            RemainingVolume -= amount;
             Console.WriteLine("Potion refill limit is 100 and cant be negative!");
         }
-
-        RemainingVolume += amount;
-        Console.WriteLine($"Potion was successfully refilled! amount: {RemainingVolume}");
     }
 
     internal string Inspect()
