@@ -1,5 +1,4 @@
-﻿using System;
-using kata_oop.Library;
+﻿using kata_oop.Library;
 
 namespace kata_oop
 {
