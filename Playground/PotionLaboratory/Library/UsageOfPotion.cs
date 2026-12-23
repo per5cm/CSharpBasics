@@ -13,10 +13,10 @@ public static class UsageOfPotion
         Console.WriteLine(potion2.Inspect());
 
         
-        // potion1.Refill(amount:10);
-        // potion1.Refill(amount:10);
-        // potion1.Refill(amount:10);
-        // Console.WriteLine(potion1.Inspect());
+        potion1.Refill(amount:10);
+        potion1.Refill(amount:10);
+        potion1.Refill(amount:10);
+        Console.WriteLine(potion1.Inspect());
 
         potion2.Drink(amount:-10);
         potion2.Drink(amount:-10);
