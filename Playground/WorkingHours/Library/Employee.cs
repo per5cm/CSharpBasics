@@ -3,22 +3,36 @@ namespace WorkingHours.Library;
 public class Employee
 {
     internal string Name { get; set; }
-    private decimal Shift { get; set; }
-    internal decimal Brake { get; set; }
+    private decimal ShiftDuration { get; set; }
+    private decimal BrakeDuration { get; set; }
     private decimal Wage { get; set; }
-    internal decimal RequiredTime { get; set; }
+    private decimal RequiredTime { get; set; }
 
-    internal Employee(string name, decimal shift, decimal brake, decimal wage, decimal requiredTime)
+    internal Employee(string name, decimal shiftDuration, decimal brakeDuration, decimal wage, decimal requiredTime)
     {
         Name = name;
-        Shift = shift;
-        Brake = brake;
+        ShiftDuration = shiftDuration;
+        BrakeDuration = brakeDuration;
         Wage = wage;
         RequiredTime = requiredTime;
     }
 
-    private decimal Earnings()
+    internal decimal WorkingTime()
     {
-        return Shift * Wage;
+        return ShiftDuration + BrakeDuration;
+    }
+    private decimal PaidEarnings()
+    {
+        return ShiftDuration * Wage;
+    }
+
+    internal decimal TimeBalance()
+    {
+        return ShiftDuration - RequiredTime;
+    }
+
+    internal void DisplayEmployee()
+    {
+        Console.WriteLine($"Employee Name: {Name}, Shift duration: {ShiftDuration}, Brake time: {BrakeDuration}, Wage: {Wage}, Required time: {RequiredTime}");
     }
 }
