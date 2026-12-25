@@ -17,22 +17,22 @@ public class Employee
         RequiredTime = requiredTime;
     }
 
-    internal decimal WorkingTime()
+    private decimal WorkingTime()
     {
         return ShiftDuration + BrakeDuration;
     }
     private decimal PaidEarnings()
     {
-        return ShiftDuration * Wage;
+        return (Wage / 60) * ShiftDuration;
     }
 
     internal decimal TimeBalance()
     {
-        return ShiftDuration - RequiredTime;
+        return ShiftDuration - RequiredTime - BrakeDuration;
     }
 
     internal string DisplayEmployee()
     {
-        return $"Employee Name: {Name}, Shift duration: {ShiftDuration}, Brake time: {BrakeDuration}, Wage: {Wage}, Required time: {RequiredTime}";
+        return $"Employee Name: {Name}, Shift: {ShiftDuration} min., Brake: {BrakeDuration} min., Wage: €{Wage:F2}/Hr, Required worktime: {RequiredTime} min., Working Balance: {WorkingTime():F2} min., Earnings: €{PaidEarnings():F2}, Overtime:{TimeBalance()} min.";
     }
 }
