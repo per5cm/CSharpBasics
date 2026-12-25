@@ -6,7 +6,9 @@ namespace WorkingHours
     {
         static void Main(string[] args)
         {
-            WorkingSheet.Run();
+            var sheet = new WorkingSheet();
+            
+            sheet.Run();
         }
     }
 }
