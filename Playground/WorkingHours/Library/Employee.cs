@@ -2,7 +2,7 @@ namespace WorkingHours.Library;
 
 public class Employee
 {
-    internal string Name { get; set; }
+    private string Name { get; set; }
     private decimal ShiftDuration { get; set; }
     private decimal BrakeDuration { get; set; }
     private decimal Wage { get; set; }
@@ -31,8 +31,8 @@ public class Employee
         return ShiftDuration - RequiredTime;
     }
 
-    internal void DisplayEmployee()
+    internal string DisplayEmployee()
     {
-        Console.WriteLine($"Employee Name: {Name}, Shift duration: {ShiftDuration}, Brake time: {BrakeDuration}, Wage: {Wage}, Required time: {RequiredTime}");
+        return $"Employee Name: {Name}, Shift duration: {ShiftDuration}, Brake time: {BrakeDuration}, Wage: {Wage}, Required time: {RequiredTime}";
     }
 }

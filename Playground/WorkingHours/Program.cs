@@ -6,7 +6,7 @@ namespace WorkingHours
     {
         static void Main(string[] args)
         {
-            
+            WorkingSheet.Run();
         }
     }
 }
