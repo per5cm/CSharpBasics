@@ -21,7 +21,7 @@ public class Employee
     private string TimeConverter()
     {
         var convertedTime = ShiftDuration - BrakeDuration;
-        var convertHours = Math.Round(convertedTime / 60);
+        var convertHours = (int) convertedTime / 60;
         var convertMinutes = convertedTime % 60;
         return $"{convertHours}Hrs, {convertMinutes}min.";
     }
