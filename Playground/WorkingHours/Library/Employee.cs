@@ -7,6 +7,7 @@ public class Employee
     private decimal BrakeDuration { get; set; }
     private decimal Wage { get; set; }
     private decimal RequiredTime { get; set; }
+    private bool HasOvertime => TimeBalance() > 0;
 
     internal Employee(string name, decimal shiftDuration, decimal brakeDuration, decimal wage, decimal requiredTime)
     {
@@ -17,13 +18,17 @@ public class Employee
         RequiredTime = requiredTime;
     }
 
-    private decimal WorkingTime()
+    private string TimeConverter()
     {
-        return ShiftDuration + BrakeDuration;
+        var convertedTime = ShiftDuration - BrakeDuration;
+        var convertHours = Math.Round(convertedTime / 60);
+        var convertMinutes = convertedTime % 60;
+        return $"{convertHours}Hrs, {convertMinutes}min.";
     }
+    
     private decimal PaidEarnings()
     {
-        return (Wage / 60) * ShiftDuration;
+        return (Wage / 60) * (ShiftDuration - BrakeDuration);
     }
 
     internal decimal TimeBalance()
@@ -33,6 +38,6 @@ public class Employee
 
     internal string DisplayEmployee()
     {
-        return $"Employee Name: {Name}, Shift: {ShiftDuration} min., Brake: {BrakeDuration} min., Wage: €{Wage:F2}/Hr, Required worktime: {RequiredTime} min., Working Balance: {WorkingTime():F2} min., Earnings: €{PaidEarnings():F2}, Overtime:{TimeBalance()} min.";
+        return $"Employee Name: {Name}, Shift: {TimeConverter()}, Brake: {BrakeDuration} min., Wage: €{Wage:F2}/Hr, Required worktime: {RequiredTime} min., Earnings: €{PaidEarnings():F2}, Overtime: {TimeBalance()} Hrs/min. - {HasOvertime}";
     }
 }
